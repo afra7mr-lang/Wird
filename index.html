@@ -4697,31 +4697,33 @@ var WIRD_PUBLIC_FIREBASE_CONFIG = {
  appId: "1:788353670364:web:d0faaa96b8681eea5ea819",
  measurementId: "G-1LCD2MZ4EP"
 };
-/* مفتاح VAPID العام لإشعارات Firebase Cloud Messaging على الويب، أُخذ من
-   Firebase Console ثم إعدادات المشروع (Project settings) ثم تبويب
-   Cloud Messaging ثم Web configuration ثم Web Push certificates.
-   هو مفتاح عام ليس سرًّا؛ بوجوده وباكتمال إعدادات مشروع التوكنات
-   المنفصل أسفل يظهر زر تفعيل إشعارات FCM في قسم
-   التنبيهات، ولا يُسجَّل توكن أي جهاز إلا بضغطة صاحبه. الإرسال
-   والتطبيق مغلق لا يعمل بعد حتى تُبنى جهة الإرسال المجدولة وتُختبر
-   على الجهاز. مفتاح Service Account السري لا يوضع هنا أبدًا. */
-var WIRD_FCM_VAPID_PUBLIC_KEY = "BBtmDLS0ttzxGNffF127D04YtGeuh7zrpbFcoEO8bc2EVzr0xOwzYlociAO8aYy-OCR-ZR5xVI6k-j-ca9h9qVQ";
-/* إعدادات ويب مشروع التوكنات المنفصل (التصميم المجاني المعتمد):
-   توكنات إشعارات FCM تُكتب في مشروع Firebase مجاني مستقل خاص
-   بالتوكنات فقط، لا في قاعدة مشروع الموقع الحالي wird-cca56،
-   وبلا Blaze ولا بطاقة ولا أي خدمة مدفوعة. المكان فارغ عمدًا حتى
-   يُنشأ ذلك المشروع وتُرسل إعدادات ويب العامة (apiKey وauthDomain
-   وprojectId وstorageBucket وmessagingSenderId وappId) فتوضع هنا
-   كما هي؛ هي إعدادات عامة ليست سرية، ولا يوضع أي سرّ في الكود.
-   ما دامت فارغة لا يظهر للزوار زر تفعيل إشعارات FCM ولا يُسجَّل
-   أي توكن، وبطاقة المالكة في لوحتها توضح الناقص. */
+/* مفتاح VAPID العام لإشعارات Firebase Cloud Messaging على الويب من
+   مشروع التوكنات المنفصل wird-tokens نفسه (Firebase Console ثم
+   إعدادات المشروع ثم Cloud Messaging ثم Web configuration ثم
+   Web Push certificates)، لا من مشروع وِرْد الأساسي؛ فتسجيل التوكن
+   والإرسال كلاهما من wird-tokens. هو مفتاح عام ليس سرًّا؛ بوجوده
+   وباكتمال إعدادات مشروع التوكنات أسفل يظهر زر تفعيل إشعارات FCM
+   في قسم التنبيهات، ولا يُسجَّل توكن أي جهاز إلا بضغطة صاحبه.
+   الإرسال والتطبيق مغلق لا يعمل بعد حتى تُبنى جهة الإرسال المجدولة
+   (WIF) وتُختبر على الجهاز. مفتاح Service Account السري لا يوضع
+   هنا أبدًا. */
+var WIRD_FCM_VAPID_PUBLIC_KEY = "BBZHLfbjvaBNtz9djePAAgtrKmt-4K6Re9JDfwEw_MPJGZ52uNVLFl70aWxwiLJNaTONShc0iUP0HLRMfRliTjs";
+/* إعدادات ويب مشروع التوكنات المنفصل wird-tokens (التصميم المجاني
+   المعتمد): أنشأته أفراح على خطة Spark المجانية مع Firestore
+   بوضع Production، وبلا Blaze ولا بطاقة ولا أي خدمة مدفوعة.
+   تسجيل توكن FCM وحفظه في Firestore والإرسال كلها من هذا المشروع
+   نفسه، لا من مشروع الموقع الأساسي wird-cca56. هي إعدادات ويب
+   عامة ليست سرية، ولا يوضع أي سرّ في الكود. بوجودها يظهر للزوار
+   زر تفعيل إشعارات الصلاة، ويُحفظ توكن الجهاز في مشروع التوكنات
+   فقط؛ والباقي نشر قواعد التوكنات فيه ثم إعداد الإرسال WIF بعد
+   موافقة أفراح (انظري بطاقة الربط والأمان في اللوحة). */
 var WIRD_TOKEN_FIREBASE_CONFIG = {
- apiKey: "",
- authDomain: "",
- projectId: "",
- storageBucket: "",
- messagingSenderId: "",
- appId: ""
+ apiKey: "AIzaSyAOYxeEIouf2hI_z7z8i5wWP1radj25YSI",
+ authDomain: "wird-tokens.firebaseapp.com",
+ projectId: "wird-tokens",
+ storageBucket: "wird-tokens.firebasestorage.app",
+ messagingSenderId: "961661223505",
+ appId: "1:961661223505:web:1af29c7e1c03829659ae70"
 };
 window.WIRD_PUBLIC_FIREBASE_CONFIG = WIRD_PUBLIC_FIREBASE_CONFIG;
 window.WIRD_FCM_VAPID_PUBLIC_KEY = WIRD_FCM_VAPID_PUBLIC_KEY;
@@ -5814,7 +5816,7 @@ function tokenRulesText(){
 }
 function tokenConfigReady(){
  var c=WIRD_TOKEN_FIREBASE_CONFIG||{};
- return !!(c.apiKey&&c.authDomain&&c.projectId&&c.appId);
+ return !!(c.apiKey&&c.authDomain&&c.projectId&&c.messagingSenderId&&c.appId);
 }
 function publicConfigSnippet(){
  return "var WIRD_PUBLIC_FIREBASE_CONFIG = "+JSON.stringify(config||{},null,2)+";\n"
@@ -5900,16 +5902,17 @@ function renderLink(){
  dashBody.appendChild(rulesCard);
  var fcmCard=el("div","owner-card",
   "<h3>إشعارات Firebase Cloud Messaging (FCM) — التصميم المجاني</h3>"
-  +"<p>مفتاح VAPID العام في الكود: <b>"+(WIRD_FCM_VAPID_PUBLIC_KEY?"موجود ✓":"ناقص")+"</b>، "
-  +"وإعدادات مشروع التوكنات المنفصل <span dir=\"ltr\">WIRD_TOKEN_FIREBASE_CONFIG</span>: <b>"
-  +(tokenConfigReady()?"موجودة ✓":"ناقصة — مكانها فارغ في الكود")+"</b>. "
+  +"<p>مشروع التوكنات المنفصل <span dir=\"ltr\">wird-tokens</span> أُنشئ على خطة Spark المجانية مع Firestore بوضع Production، "
+  +"وإعدادات الويب العامة في <span dir=\"ltr\">WIRD_TOKEN_FIREBASE_CONFIG</span>: <b>"
+  +(tokenConfigReady()?"موجودة في الكود ✓":"ناقصة")+"</b>، "
+  +"ومفتاح VAPID العام الخاص بمشروع <span dir=\"ltr\">wird-tokens</span> نفسه: <b>"+(WIRD_FCM_VAPID_PUBLIC_KEY?"موجود في الكود ✓":"ناقص")+"</b>. "
   +(tokenConfigReady()
-    ?"يظهر زر تفعيل إشعارات FCM في قسم التنبيهات، وبضغطته يُسجَّل توكن الجهاز ويُكتب مع تفضيلاته في مشروع التوكنات المنفصل فقط، لا في قاعدة مشروع الموقع. الإرسال والتطبيق مغلق لا يعمل بعد حتى تكتمل جهة الإرسال المجدولة ويُختبر على جهازك."
-    :"ما دامت ناقصة لا يظهر للزوار أي زر تفعيل إشعارات FCM ولا يُسجَّل أي توكن، فلا زر لا يعمل أمامهم.")+"</p>"
+    ?"يظهر زر تفعيل إشعارات الصلاة للزوار في قسم التنبيهات، وبضغطته يُسجَّل توكن الجهاز من تطبيق <span dir=\"ltr\">wird-tokens</span> نفسه ويُحفظ مع تفضيلاته في Firestore المشروع نفسه فقط، لا في قاعدة مشروع الموقع الأساسي ولا بمفتاح VAPID الخاص به. الإرسال والتطبيق مغلق لا يعمل بعد حتى تُنشر قواعد التوكنات وتكتمل جهة الإرسال ويُختبر على جهازك."
+    :"ما دامت ناقصة لا يظهر للزوار أي زر تفعيل إشعارات ولا يُسجَّل أي توكن، فلا زر لا يعمل أمامهم.")+"</p>"
   +'<ol class="owner-steps">'
-  +"<li><b>الناقص ١ — مشروع التوكنات المجاني المنفصل:</b> أنشئي مشروع Firebase جديدًا مستقلًا للتوكنات فقط على الخطة المجانية Spark، بلا Blaze وبلا بطاقة وبلا أي خدمة مدفوعة، وأنشئي فيه Firestore Database الافتراضية بوضع Production mode وتطبيق Web App، ثم أرسلي إعدادات الويب العامة (apiKey وauthDomain وprojectId وstorageBucket وmessagingSenderId وappId) من إعدادات المشروع ثم Your apps، لوضعها في <span dir=\"ltr\">WIRD_TOKEN_FIREBASE_CONFIG</span> في الكود. هي إعدادات عامة ليست سرية، ومشروع الموقع الحالي wird-cca56 يبقى كما هو للإرسال فقط.</li>"
-  +"<li><b>الناقص ٢ — قواعد مشروع التوكنات:</b> انسخي «قواعد أمان مشروع التوكنات» أسفل والصقيها في مشروع التوكنات الجديد ثم Firestore Database ثم Rules وانشريها، حتى يكتب كل جهاز توكنه فقط ولا يستطيع أي جهاز قراءة توكنات غيره أو تعديلها أو حذفها.</li>"
-  +"<li><b>الناقص ٣ — جهة الإرسال المجدولة بلا مفاتيح خاصة:</b> لم تُبنَ بعد ولا تُنشأ أي موارد قبل موافقتك. الطريقة المعتمدة Workload Identity Federation مع GitHub Actions المجاني لمستودع afra7mr-lang/Wird فقط، بلا إنشاء مفتاح Service Account خاص وبلا أسرار في الكود. الموقع الثابت وحده لا يرسل والتطبيق مغلق، فلا يُقال إن الإشعارات والتطبيق مغلق تعمل حتى تُبنى جهة الإرسال وتُختبر على جهازك.</li>"
+  +"<li><b>تم ✓ — مشروع التوكنات:</b> أُنشئ <span dir=\"ltr\">wird-tokens</span> على Spark مع Firestore بوضع Production وتطبيق ويب ومفتاح VAPID العام، ووُضعت إعداداته العامة في الكود؛ تسجيل التوكن وحفظه والإرسال كلها من هذا المشروع نفسه.</li>"
+  +"<li><b>الباقي ١ — نشر قواعد التوكنات:</b> انسخي «قواعد أمان مشروع التوكنات» أسفل والصقيها في مشروع <span dir=\"ltr\">wird-tokens</span> ثم Firestore Database ثم Rules وانشريها، حتى يكتب كل جهاز توكنه فقط ولا يستطيع أي جهاز قراءة توكنات غيره أو تعديلها أو حذفها. قبل نشرها يرفض Firestore حفظ التوكنات لأن القاعدة بوضع Production.</li>"
+  +"<li><b>الباقي ٢ — إعداد الإرسال WIF بعد موافقتك:</b> لم يُبنَ بعد ولا تُنشأ أي موارد قبل موافقتك. الطريقة المعتمدة Workload Identity Federation مع GitHub Actions المجاني لمستودع afra7mr-lang/Wird فقط، والإرسال من مشروع <span dir=\"ltr\">wird-tokens</span> نفسه، بلا إنشاء مفتاح Service Account خاص وبلا أسرار في الكود وبلا Blaze. الموقع الثابت وحده لا يرسل والتطبيق مغلق، فلا يُقال إن الإشعارات والتطبيق مغلق تعمل حتى تُبنى جهة الإرسال وتُختبر على جهازك.</li>"
   +"</ol>"
   +"<p>حدود الحل المجاني: جدولة GitHub Actions قد تتأخر دقائق أحيانًا عن وقت الصلاة، وعلى آيفون تعمل الإشعارات فقط بعد تثبيت الموقع على الشاشة الرئيسية ومنح الإذن، والتنبيه قصير بلا أذان كامل والتطبيق مغلق.</p>");
  var tokenRulesArea=el("textarea","owner-input owner-code"); tokenRulesArea.rows=12; tokenRulesArea.readOnly=true; tokenRulesArea.value=tokenRulesText();
@@ -6059,23 +6062,24 @@ if(window.MutationObserver){
      (WIRD_FCM_VAPID_PUBLIC_KEY) وإعدادات مشروع التوكنات المنفصل
      (WIRD_TOKEN_FIREBASE_CONFIG) في الكود؛ وهي قيم عامة ليست سرية.
      ما دامت إعدادات التوكنات ناقصة لا زر ولا تسجيل توكن.
+   - تسجيل التوكن والإرسال كلاهما من مشروع wird-tokens نفسه:
+     Firebase Messaging من تطبيق wird-tokens بمفتاح VAPID الخاص
+     به، وحفظ التوكن في Firestore المشروع نفسه (fcmTokens). لا
+     يُستخدم مشروع وِرْد الأساسي ولا مفتاح VAPID الخاص به هنا.
    - لا يُطلب إذن الإشعارات ولا يُسجَّل توكن الجهاز إلا بضغطة
      المستخدم على زر التفعيل، أو تحديث صامت لتوكن سبق تفعيله
      والإذن ما يزال ممنوحًا.
-   - يُكتب التوكن مع تفضيلات التنبيه عبر تطبيق Firebase ثانٍ في
-     مشروع التوكنات المجاني المنفصل فقط (fcmTokens)، لا في قاعدة
-     مشروع الموقع الحالي، وقواعده تمنع أي عميل من قراءة التوكنات.
+   - قواعد مشروع التوكنات تمنع أي عميل من قراءة التوكنات.
    - الإرسال والتطبيق مغلق يتم من جهة مجدولة موثوقة خارج الموقع
      عبر Workload Identity Federation بلا مفاتيح خاصة؛ لا سرّ في
      هذا الملف أبدًا، ولا Blaze ولا خدمة مدفوعة.
    ============================================================ */
 var VAPID = window.WIRD_FCM_VAPID_PUBLIC_KEY || "";
-var CONFIG = window.WIRD_PUBLIC_FIREBASE_CONFIG || null;
 var TOKEN_CONFIG = window.WIRD_TOKEN_FIREBASE_CONFIG || null;
 function tokenConfigReady(c){
-  return !!(c && c.apiKey && c.authDomain && c.projectId && c.appId);
+  return !!(c && c.apiKey && c.authDomain && c.projectId && c.messagingSenderId && c.appId);
 }
-if(!VAPID || !CONFIG || !CONFIG.apiKey || !tokenConfigReady(TOKEN_CONFIG)) return;
+if(!VAPID || !tokenConfigReady(TOKEN_CONFIG)) return;
 if(!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
 
 var SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
@@ -6098,8 +6102,6 @@ function loadSdk(){
     .then(function(){ return loadScript(SDK + "firebase-firestore-compat.js"); })
     .then(function(){
       var fb = window.firebase;
-      var hasDefault = fb.apps.some(function(app){ return app.name === "[DEFAULT]"; });
-      if(!hasDefault) fb.initializeApp(CONFIG);
       var hasTokens = fb.apps.some(function(app){ return app.name === "wird-tokens"; });
       if(!hasTokens) fb.initializeApp(TOKEN_CONFIG, "wird-tokens");
       return fb;
@@ -6189,7 +6191,7 @@ function register(fromUser){
     return Promise.all([loadSdk(), swRegistration()]);
   }).then(function(parts){
     var firebase = parts[0], registration = parts[1];
-    var messaging = firebase.messaging();
+    var messaging = firebase.app("wird-tokens").messaging();
     if(!register.foregroundBound){
       register.foregroundBound = true;
       messaging.onMessage(function(payload){

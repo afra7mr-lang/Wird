@@ -1270,7 +1270,8 @@ init();
   .ps-viewer-writing{white-space:pre-wrap}
   /* --- أقسام مساحتي أيقونات --- */
   #ps-panel .ps-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.1rem}
-  @media (min-width:760px){#ps-panel .ps-home-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
+  @media (min-width:760px){#ps-panel .ps-home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
+  @media (max-width:759px){#ps-panel .ps-home-grid .ps-section-card:last-child{grid-column:span 2}}
   #ps-panel .ps-section-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:7.2rem;padding:1rem .6rem;background:var(--surface);border:1px solid var(--border);border-radius:1.5rem;color:var(--text);font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   #ps-panel .ps-section-card svg{width:34px;height:34px;color:var(--accent)}
   #ps-panel .ps-section-card:active,#ps-panel .ps-section-card:focus-visible{border-color:var(--accent);outline:none}
@@ -1910,39 +1911,39 @@ function bindQiyam(panel){
 
 /* ================= المساحة الشخصية =================
    إضافات يختارها كل مستخدم بنفسه، محفوظة على جهازه فقط
-   (IndexedDB) ومرتبة في أقسام داخل المساحة: قسم القرآن،
-   وقسم أذكار الصباح، وقسم أذكار المساء، وقسم الصور. كل إضافة
-   تروح لقسمها: السور والآيات للقرآن، والأذكار المختارة لقسمها،
-   والكتابة الشخصية والصورة من الاستوديو للمكان الذي يحدده
-   المستخدم (أذكار الصباح أو المساء أو الواجهة الأساسية).
+   (IndexedDB) ومرتبة في ثلاثة أقسام داخل المساحة: السور القرآنية،
+   وأذكار الصباح، وأذكار المساء. الصورة والكتابة الحرة تُضافان من
+   داخل قسم الصباح أو المساء وتظهران في القسم نفسه، ولا يوجد قسم
+   مستقل للصور. إضافات قسم الصور القديم تُنقل لأذكار الصباح حتى
+   لا تضيع.
    الإضافات القديمة تُنقل لأقسامها عند أول تحميل دون فقدانها. */
 var psImages=[]; /* {id,kind,section,name,type,buffer,addedAt,size,url} */
 var psConfirmDeleteId=null;
 var psViewerIndex=-1, psViewerConfirmDelete=false, psViewerList=[];
 var psBusy=false, psStatus="", psError="";
 var PS_DONE_KEY="lmshf-personal-adhkar-done-v1";
-var psImageSection="images", psWritingSection="sabah", psWritingText="";
+var psWritingText="";
 var psOpenSection=null; /* null = أيقونات الأقسام */
-var psTextOpen=false, psTextMode="choose"; /* choose | write */
+var psTextOpen=false;
 function psSectionOf(im){
-  if(im.section==="quran"||im.section==="sabah"||im.section==="masaa"||im.section==="images")
+  if(im.section==="quran"||im.section==="sabah"||im.section==="masaa")
     return im.section;
   if(im.kind==="quran") return "quran";
   if(im.kind==="adhkar") return im.adhkarSet==="masaa"?"masaa":"sabah";
-  return "images";
+  /* صور وكتابات قسم الصور القديم: تظهر في أذكار الصباح ولا تضيع */
+  return "sabah";
 }
 function psPlaceLabel(key){
   if(key==="quran") return "قسم السور القرآنية";
   if(key==="sabah") return "قسم أذكار الصباح";
   if(key==="masaa") return "قسم أذكار المساء";
-  return "قسم الصور";
+  return "قسم أذكار الصباح";
 }
 function psSectionTitle(key){
   if(key==="quran") return "السور القرآنية";
   if(key==="sabah") return "أذكار الصباح";
   if(key==="masaa") return "أذكار المساء";
-  var hasWriting=psItemsInSection("images").some(function(x){ return x.im.kind==="writing"; });
-  return hasWriting?"الصور والكتابات":"الصور";
+  return "أذكار الصباح";
 }
 function psItemsInSection(key){
   var out=[];
@@ -2084,7 +2085,7 @@ function psPrepareFile(file){
 function psAddFiles(fileList,section){
   var files=Array.prototype.slice.call(fileList||[]);
   if(!files.length || psBusy) return;
-  section=(section==="sabah"||section==="masaa")?section:"images";
+  section=(section==="sabah"||section==="masaa")?section:"sabah";
   psBusy=true; psError="";
   psStatus="جارٍ الحفظ…";
   renderPersonal();
@@ -2282,9 +2283,7 @@ function psAddQuran(surah,from,to,title){
       renderPersonal();
     });
 }
-/* --- أذكار مختارة من الصباح والمساء تُضاف إلى المساحة --- */
-var psAdhkarPicker=null; /* "sabah" | "masaa" | null */
-var psAdhkarQuery="";
+/* --- عرض الأذكار المحفوظة سابقًا في المساحة --- */
 var psAdhkarCache={};
 function psAdhkarSetLabel(set){ return set==="masaa"?"أذكار المساء":"أذكار الصباح"; }
 function psAdhkarCards(set){
@@ -2305,83 +2304,8 @@ function psAdhkarCards(set){
   psAdhkarCache[set]=cards;
   return cards;
 }
-function psAdhkarIsAdded(set,index){
-  return psImages.some(function(im){
-    return im.kind==="adhkar" && im.adhkarSet===set && im.adhkarIndex===index;
-  });
-}
 function psAdhkarPreview(text,limit){
   return text.length>limit?text.slice(0,limit).trim()+"…":text;
-}
-function psAdhkarListHTML(){
-  var set=psAdhkarPicker, cards=psAdhkarCards(set);
-  if(!cards.length)
-    return '<p class="xp-note" style="text-align:center;margin-top:.8rem">جارٍ تجهيز الأذكار…</p>';
-  var q=psNormalize(psAdhkarQuery);
-  var shown=cards.filter(function(c){
-    return !q || psNormalize(c.text).indexOf(q)>=0;
-  });
-  if(!shown.length)
-    return '<p class="xp-note" style="text-align:center;margin-top:.8rem">لا يوجد ذكر بهذا النص.</p>';
-  return shown.map(function(c){
-    var added=psAdhkarIsAdded(set,c.index);
-    return '<div class="ps-adhkar-item"><div class="ps-adhkar-item-main">'
-      +'<span class="ps-adhkar-num">الذكر '+arNum(c.index+1)+' من '+arNum(cards.length)
-      +(c.repeat?' • '+esc(c.repeat):"")+'</span>'
-      +'<p class="ps-adhkar-preview">'+esc(psAdhkarPreview(c.text,120))+'</p>'
-      +(c.text.length>120
-        ?'<button type="button" class="ps-adhkar-more" data-ps-action="adhkar-more" aria-expanded="false">عرض الذكر كاملًا</button>'
-         +'<p class="ps-adhkar-full" hidden>'+esc(c.text)+'</p>'
-        :"")
-      +'</div>'
-      +(added
-        ?'<button type="button" class="xp-btn" disabled>مضاف إلى مساحتك ✓</button>'
-        :'<button type="button" class="xp-btn xp-btn-primary" data-ps-action="add-adhkar"'
-          +' data-ps-set="'+set+'" data-ps-index="'+c.index+'">إضافة</button>')
-      +'</div>';
-  }).join("");
-}
-function psAdhkarPickerHTML(){
-  if(!psAdhkarPicker) return "";
-  return '<div class="ps-adhkar-picker">'
-    +'<label class="ps-search-field"><span hidden>ابحثي في '+psAdhkarSetLabel(psAdhkarPicker)+'</span>'
-    +'<input id="ps-adhkar-search" type="search" value="'+esc(psAdhkarQuery)
-    +'" placeholder="اكتبي أول الذكر…" aria-label="ابحثي في '+psAdhkarSetLabel(psAdhkarPicker)+'"></label>'
-    +'<div id="ps-adhkar-list">'+psAdhkarListHTML()+'</div></div>';
-}
-function psAddAdhkar(set,index){
-  var c=psAdhkarCards(set)[index];
-  if(!c) return;
-  var title="الذكر "+arNum(index+1)+" من "+psAdhkarSetLabel(set);
-  if(psAdhkarIsAdded(set,index)){
-    psStatus="مضاف أصلًا ✓";
-    psError="";
-    renderPersonal();
-    return;
-  }
-  var record={
-    id:"adhkar-"+set+"-"+index+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
-    kind:"adhkar",section:set,name:title,adhkarSet:set,adhkarIndex:index,
-    adhkarPreview:psAdhkarPreview(c.text,90),addedAt:Date.now(),size:0
-  };
-  var scroller=document.querySelector("[data-generated-space-root]");
-  var y=scroller?scroller.scrollTop:(window.scrollY||0);
-  function restoreScroll(){
-    if(scroller) scroller.scrollTop=y;
-    window.scrollTo(0,y);
-  }
-  psTx("readwrite",function(store){ return store.put(record); })
-    .then(function(){ return psLoadAll(); })
-    .then(function(){
-      psStatus="تمت الإضافة ✓";
-      psError="";
-      renderPersonal();
-      restoreScroll();
-    }).catch(function(){
-      psError="تعذّرت الإضافة على هذا الجهاز، حاولي مرة أخرى.";
-      renderPersonal();
-      restoreScroll();
-    });
 }
 function psAddWriting(){
   var text=psWritingText.trim();
@@ -2397,8 +2321,7 @@ function psAddWriting(){
     renderPersonal();
     return;
   }
-  var section=(psOpenSection==="sabah"||psOpenSection==="masaa"||psOpenSection==="images")
-    ?psOpenSection:((psWritingSection==="masaa"||psWritingSection==="images")?psWritingSection:"sabah");
+  var section=(psOpenSection==="masaa")?"masaa":"sabah";
   var firstLine=text.split(/\n/)[0].trim();
   var record={
     id:"writing-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
@@ -2487,7 +2410,7 @@ function psStatusHTML(){
   return html;
 }
 function psHomeHTML(){
-  var keys=["quran","sabah","masaa","images"];
+  var keys=["quran","sabah","masaa"];
   var html='<h2>مساحتي الشخصية</h2><div class="ps-home-grid">';
   keys.forEach(function(key){
     var items=psItemsInSection(key);
@@ -2514,27 +2437,14 @@ function psHomeHTML(){
 }
 function psTextPanelHTML(key){
   if(!psTextOpen) return "";
-  var isAdhkar=(key==="sabah"||key==="masaa");
-  var html='<div class="xp-card ps-text-panel">';
-  if(isAdhkar){
-    html+='<div class="ps-text-tabs">'
-      +'<button type="button" class="ps-icon-btn" data-ps-action="text-mode" data-ps-mode="choose"'
-      +' aria-pressed="'+(psTextMode==="choose"?"true":"false")+'" aria-label="اختيار ذكر" title="اختيار ذكر">'
-      +psIcon("list")+'</button>'
-      +'<button type="button" class="ps-icon-btn" data-ps-action="text-mode" data-ps-mode="write"'
-      +' aria-pressed="'+(psTextMode==="write"?"true":"false")+'" aria-label="كتابة نص" title="كتابة نص">'
-      +psIcon("text")+'</button></div>';
-  }
-  if(isAdhkar && psTextMode==="choose"){
-    html+=psAdhkarPickerHTML();
-  }else{
-    html+='<textarea id="ps-writing-input" class="ps-writing-input" rows="4"'
-      +' placeholder="اكتبي هنا…" aria-label="نص الدعاء أو الذكر">'+esc(psWritingText)+'</textarea>'
-      +'<div class="ps-save-row"><button type="button" class="ps-icon-btn" data-ps-action="add-writing"'
-      +' aria-label="حفظ النص" title="حفظ النص">'+psIcon("check")+'</button></div>';
-  }
-  html+='</div>';
-  return html;
+  /* كتابة حرة: أي نص يكتبه المستخدم يُحفظ كما هو في هذا القسم،
+     دون اشتراط اختيار ذكر محفوظ في الموقع */
+  return '<div class="xp-card ps-text-panel">'
+    +'<textarea id="ps-writing-input" class="ps-writing-input" rows="4"'
+    +' placeholder="اكتبي هنا…" aria-label="اكتبي أي نص لحفظه في هذا القسم">'+esc(psWritingText)+'</textarea>'
+    +'<div class="ps-save-row"><button type="button" class="ps-icon-btn" data-ps-action="add-writing"'
+    +' aria-label="حفظ النص" title="حفظ النص">'+psIcon("check")+'</button></div>'
+    +'</div>';
 }
 function psAddIconsHTML(key){
   return '<div class="ps-add-icons">'
@@ -2726,13 +2636,13 @@ function bindPersonal(panel){
     var action=btn.getAttribute("data-ps-action");
     if(action==="open-section"){
       psOpenSection=btn.getAttribute("data-ps-section");
-      psTextOpen=false; psAdhkarPicker=null; psAdhkarQuery="";
+      psTextOpen=false;
       psConfirmDeleteId=null; psStatus=""; psError="";
       renderPersonal(); scrollTop();
     }
     else if(action==="back-sections"){
       psOpenSection=null;
-      psTextOpen=false; psAdhkarPicker=null; psAdhkarQuery="";
+      psTextOpen=false;
       psConfirmDeleteId=null; psStatus=""; psError="";
       renderPersonal(); scrollTop();
     }
@@ -2742,23 +2652,11 @@ function bindPersonal(panel){
     }
     else if(action==="toggle-text"){
       psTextOpen=!psTextOpen;
+      renderPersonal();
       if(psTextOpen){
-        if(psOpenSection==="sabah"||psOpenSection==="masaa"){
-          psTextMode="choose"; psAdhkarPicker=psOpenSection;
-        }else{
-          psTextMode="write"; psAdhkarPicker=null;
-        }
-        psAdhkarQuery="";
-      }else{
-        psAdhkarPicker=null; psAdhkarQuery="";
+        var writingInput=document.getElementById("ps-writing-input");
+        if(writingInput) writingInput.focus();
       }
-      renderPersonal();
-    }
-    else if(action==="text-mode"){
-      psTextMode=btn.getAttribute("data-ps-mode")==="write"?"write":"choose";
-      psAdhkarPicker=psTextMode==="choose"?psOpenSection:null;
-      psAdhkarQuery="";
-      renderPersonal();
     }
     else if(action==="open") psOpenViewer(Number(btn.getAttribute("data-ps-index"))||0);
     else if(action==="read-first") psOpenViewer(0);
@@ -2775,17 +2673,6 @@ function bindPersonal(panel){
         Number(btn.getAttribute("data-ps-to")),
         btn.getAttribute("data-ps-title")||"");
     }
-    else if(action==="adhkar-picker"){
-      var adhkarSet=btn.getAttribute("data-ps-set");
-      psOpenSection=adhkarSet; psTextOpen=true; psTextMode="choose";
-      psAdhkarPicker=adhkarSet;
-      psAdhkarQuery="";
-      renderPersonal();
-    }
-    else if(action==="adhkar-close"){ psTextOpen=false; psAdhkarPicker=null; psAdhkarQuery=""; renderPersonal(); }
-    else if(action==="add-adhkar"){
-      psAddAdhkar(btn.getAttribute("data-ps-set"),Number(btn.getAttribute("data-ps-index"))||0);
-    }
     else if(action==="add-writing") psAddWriting();
     else if(action==="adhkar-done"){
       var doneSet=btn.getAttribute("data-ps-set");
@@ -2798,15 +2685,6 @@ function bindPersonal(panel){
       if(scroller) scroller.scrollTop=y;
       window.scrollTo(0,y);
     }
-    else if(action==="adhkar-more"){
-      var full=btn.parentNode.querySelector(".ps-adhkar-full");
-      if(full){
-        var showFull=full.hidden;
-        full.hidden=!showFull;
-        btn.setAttribute("aria-expanded",showFull?"true":"false");
-        btn.textContent=showFull?"إخفاء الذكر الكامل":"عرض الذكر كاملًا";
-      }
-    }
     else if(action==="search"){
       var input=document.getElementById("ps-search-input");
       psSearchQuery=input?input.value:"";
@@ -2816,11 +2694,6 @@ function bindPersonal(panel){
   });
   panel.addEventListener("input",function(e){
     if(e.target.id==="ps-writing-input") psWritingText=e.target.value;
-    if(e.target.id==="ps-adhkar-search"){
-      psAdhkarQuery=e.target.value;
-      var adhkarList=document.getElementById("ps-adhkar-list");
-      if(adhkarList) adhkarList.innerHTML=psAdhkarListHTML();
-    }
     if(e.target.id==="ps-search-input"){
       psSearchQuery=e.target.value;
       psEnsureChapters().then(psRefreshResults).catch(function(){});
@@ -2836,10 +2709,8 @@ function bindPersonal(panel){
     }
   });
   panel.addEventListener("change",function(e){
-    if(e.target.id==="ps-image-section") psImageSection=e.target.value;
-    if(e.target.id==="ps-writing-section") psWritingSection=e.target.value;
     if(e.target.id==="ps-file-input"){
-      psAddFiles(e.target.files,psOpenSection||psImageSection);
+      psAddFiles(e.target.files,psOpenSection);
       e.target.value="";
     }
   });
@@ -2863,7 +2734,7 @@ function bindPersonal(panel){
     else if(action==="delete-cancel"){ psViewerConfirmDelete=false; psOpenViewer(psViewerIndex); }
     else if(action==="delete-confirm"){
       var im=psImages[psViewerIndex];
-      var delSection=im?psSectionOf(im):"images";
+      var delSection=im?psSectionOf(im):"sabah";
       var delPos=psViewerList.indexOf(psViewerIndex);
       psCloseViewer();
       if(im) psDelete(im.id).then(function(){
@@ -2939,7 +2810,7 @@ function openExtra(which){
         qyPanel.innerHTML='<h2>قرآن القيام</h2><p class="xp-loading">تعذّر تجهيز صفحات القيام، حاولي مرة أخرى.</p>';
     });
   }else{
-    psStatus=""; psError=""; psConfirmDeleteId=null; psAdhkarPicker=null; psAdhkarQuery="";
+    psStatus=""; psError=""; psConfirmDeleteId=null;
     psOpenSection=null; psTextOpen=false;
     renderPersonal();
     psEnsureChapters().then(function(){

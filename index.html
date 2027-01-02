@@ -56,12 +56,12 @@
   body{background:var(--bg);color:var(--text)}
   #adhkar-panel h2,#kp-panel h2,#qy-panel h2,#ps-panel h2{color:var(--accent)}
   .wird-hero{text-align:center;padding:.2rem 0 0}
-  .wird-top{display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
-  .wird-name{position:relative;z-index:1;font-family:"Noto Kufi Arabic","Traditional Arabic",sans-serif;font-size:clamp(4.2rem,17vw,6.2rem);line-height:1.5;font-weight:700;color:var(--accent);margin:.1rem 0 0;padding-bottom:.08em}
+  .wird-top{position:relative;z-index:5;display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
+  .wird-name{position:relative;z-index:1;pointer-events:none;font-family:"Noto Kufi Arabic","Traditional Arabic",sans-serif;font-size:clamp(4.2rem,17vw,6.2rem);line-height:1.5;font-weight:700;color:var(--accent);margin:.1rem 0 0;padding-bottom:.08em}
   .wird-ornament{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.1rem auto 1.4rem}
   .wird-ornament::before,.wird-ornament::after{content:"";height:1px;width:min(7rem,26vw);background:var(--gold);opacity:.6}
   .wird-ornament span{width:.55rem;height:.55rem;background:var(--gold);transform:rotate(45deg);border-radius:2px}
-  .theme-toggle{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.9rem;color:var(--accent);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;cursor:pointer;min-height:2.6rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .theme-toggle{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.9rem;color:var(--accent);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.55rem 1.15rem;cursor:pointer;min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .theme-toggle svg{width:18px;height:18px;color:var(--gold)}
   .theme-toggle:active{transform:scale(.97)}
   .quran-font{font-family:"Uthmanic Hafs","Amiri Quran","Traditional Arabic",serif;font-feature-settings:"rlig" 1,"liga" 1,"calt" 1;letter-spacing:0}
@@ -1240,8 +1240,7 @@ init();
   .xp-modal .xp-ayah-meaning{line-height:2;margin-top:.9rem}
   #ps-panel .ps-pos{color:var(--accent);font-size:.78rem;font-weight:700;margin-top:.15rem;line-height:1.6}
   /* --- أذكار مختارة في المساحة --- */
-  #ps-panel .ps-adhkar-title{font-size:1.05rem;font-weight:800;text-align:center;margin:0 0 .35rem}
-  #ps-panel .ps-adhkar-note{text-align:center;color:var(--dim);font-size:.88rem;line-height:1.9;margin:0 auto .9rem;max-width:34rem}
+  #ps-panel .ps-adhkar-title{font-size:1.05rem;font-weight:800;text-align:center;margin:0 0 .9rem}
   #ps-panel .ps-adhkar-tabs{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
   #ps-panel .ps-adhkar-tabs .xp-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
   #ps-panel .ps-adhkar-picker{margin-top:1rem}
@@ -1269,6 +1268,30 @@ init();
   #ps-panel .ps-writing-input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;line-height:1.95;color:var(--text);background:var(--surface);border:1.5px solid var(--border);border-radius:.9rem;padding:.7rem .9rem;min-height:6.5rem;resize:vertical}
   #ps-panel .ps-writing-input:focus{outline:2px solid var(--accent);outline-offset:1px}
   .ps-viewer-writing{white-space:pre-wrap}
+  /* --- أقسام مساحتي أيقونات --- */
+  #ps-panel .ps-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.1rem}
+  @media (min-width:760px){#ps-panel .ps-home-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
+  #ps-panel .ps-section-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:7.2rem;padding:1rem .6rem;background:var(--surface);border:1px solid var(--border);border-radius:1.5rem;color:var(--text);font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #ps-panel .ps-section-card svg{width:34px;height:34px;color:var(--accent)}
+  #ps-panel .ps-section-card:active,#ps-panel .ps-section-card:focus-visible{border-color:var(--accent);outline:none}
+  #ps-panel .ps-section-badge{position:absolute;top:.55rem;inset-inline-end:.55rem;min-width:1.65rem;height:1.65rem;padding:0 .35rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;line-height:1}
+  #ps-panel .ps-section-card .ps-done-check{position:absolute;top:.55rem;inset-inline-start:.55rem}
+  #ps-panel .ps-inside-head{display:flex;align-items:center;gap:.7rem;margin:.2rem 0 1rem}
+  #ps-panel .ps-inside-head h2{flex:1;text-align:center}
+  #ps-panel .ps-inside-count{min-width:2.6rem;text-align:center;color:var(--dim);font-size:.88rem;font-weight:800}
+  #ps-panel .ps-icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:3.6rem;height:3.6rem;flex:0 0 auto;border-radius:50%;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #ps-panel .ps-icon-btn svg{width:27px;height:27px}
+  #ps-panel .ps-icon-btn:active,#ps-panel .ps-icon-btn:focus-visible{background:var(--accent-soft);outline:none}
+  #ps-panel .ps-icon-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  #ps-panel .ps-icon-btn:disabled{opacity:.45;cursor:not-allowed}
+  #ps-panel .ps-icon-plus{position:absolute;top:-.25rem;inset-inline-end:-.25rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;line-height:1;border:2px solid var(--bg)}
+  #ps-panel .ps-add-icons{display:flex;justify-content:center;gap:1rem;margin:.2rem 0 1rem}
+  #ps-panel .ps-text-panel{margin-top:0}
+  #ps-panel .ps-text-tabs{display:flex;justify-content:center;gap:.7rem;margin-bottom:.9rem}
+  #ps-panel .ps-text-tabs .ps-icon-btn{width:3.1rem;height:3.1rem}
+  #ps-panel .ps-text-tabs .ps-icon-btn svg{width:23px;height:23px}
+  #ps-panel .ps-save-row{display:flex;justify-content:center;margin-top:.85rem}
+  #ps-panel .ps-section{margin-top:0}
 </style>
 <script>
 (function(){
@@ -1899,6 +1922,8 @@ var psViewerIndex=-1, psViewerConfirmDelete=false, psViewerList=[];
 var psBusy=false, psStatus="", psError="";
 var PS_DONE_KEY="lmshf-personal-adhkar-done-v1";
 var psImageSection="images", psWritingSection="sabah", psWritingText="";
+var psOpenSection=null; /* null = أيقونات الأقسام */
+var psTextOpen=false, psTextMode="choose"; /* choose | write */
 function psSectionOf(im){
   if(im.section==="quran"||im.section==="sabah"||im.section==="masaa"||im.section==="images")
     return im.section;
@@ -1907,10 +1932,17 @@ function psSectionOf(im){
   return "images";
 }
 function psPlaceLabel(key){
-  if(key==="quran") return "قسم القرآن";
+  if(key==="quran") return "قسم السور القرآنية";
   if(key==="sabah") return "قسم أذكار الصباح";
   if(key==="masaa") return "قسم أذكار المساء";
-  return "الواجهة الأساسية لمساحتي";
+  return "قسم الصور";
+}
+function psSectionTitle(key){
+  if(key==="quran") return "السور القرآنية";
+  if(key==="sabah") return "أذكار الصباح";
+  if(key==="masaa") return "أذكار المساء";
+  var hasWriting=psItemsInSection("images").some(function(x){ return x.im.kind==="writing"; });
+  return hasWriting?"الصور والكتابات":"الصور";
 }
 function psItemsInSection(key){
   var out=[];
@@ -1937,9 +1969,7 @@ function psMarkDone(set){
   try{ localStorage.setItem(PS_DONE_KEY,JSON.stringify(all)); }catch(e){}
 }
 function psScrollToSection(key){
-  var title=key==="images"?"قسم الصور":psPlaceLabel(key);
-  var sec=document.querySelector('#ps-panel .ps-section[aria-label^="'+title+'"]');
-  if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+  scrollTop();
 }
 var psDbPromise=null;
 function psDb(){
@@ -2056,7 +2086,7 @@ function psAddFiles(fileList,section){
   if(!files.length || psBusy) return;
   section=(section==="sabah"||section==="masaa")?section:"images";
   psBusy=true; psError="";
-  psStatus="جارٍ حفظ الصور في "+psPlaceLabel(section)+" على هذا الجهاز…";
+  psStatus="جارٍ الحفظ…";
   renderPersonal();
   var added=0, failed=[];
   var chain=Promise.resolve();
@@ -2078,7 +2108,7 @@ function psAddFiles(fileList,section){
   });
   chain.then(function(){ return psLoadAll(); }).then(function(){
     psBusy=false;
-    psStatus=added?("تم حفظ "+arNum(added)+" "+(added===1?"صورة":"صور")+" في "+psPlaceLabel(section)+" على هذا الجهاز."):"";
+    psStatus=added?"تم الحفظ ✓":"";
     psError=failed.length?("تعذّر حفظ: "+failed.join("، ")+". تأكدي أنها صور، وأن مساحة الجهاز غير ممتلئة."):"";
     renderPersonal();
   }).catch(function(){
@@ -2092,7 +2122,7 @@ function psDelete(id){
     .then(function(){ return psLoadAll(); })
     .then(function(){
       psConfirmDeleteId=null;
-      psStatus="حُذف من مساحتك على هذا الجهاز.";
+      psStatus="حُذف ✓";
       psError="";
       try{
         if(localStorage.getItem(PS_LAST_KEY)===id) localStorage.removeItem(PS_LAST_KEY);
@@ -2231,7 +2261,7 @@ function psRefreshResults(){
 }
 function psAddQuran(surah,from,to,title){
   if(psIsAdded(surah,from,to)){
-    psStatus="«"+title+"» مضافة إلى مساحتك أصلًا.";
+    psStatus="مضافة أصلًا ✓";
     psError="";
     renderPersonal();
     return;
@@ -2244,7 +2274,7 @@ function psAddQuran(surah,from,to,title){
   psTx("readwrite",function(store){ return store.put(record); })
     .then(function(){ return psLoadAll(); })
     .then(function(){
-      psStatus="تمت إضافة «"+title+"» إلى قسم القرآن في مساحتك، وستجدينها هنا كل يوم.";
+      psStatus="تمت الإضافة ✓";
       psError="";
       renderPersonal();
     }).catch(function(){
@@ -2314,30 +2344,17 @@ function psAdhkarListHTML(){
 function psAdhkarPickerHTML(){
   if(!psAdhkarPicker) return "";
   return '<div class="ps-adhkar-picker">'
-    +'<label class="ps-search-field">ابحثي في '+psAdhkarSetLabel(psAdhkarPicker)
+    +'<label class="ps-search-field"><span hidden>ابحثي في '+psAdhkarSetLabel(psAdhkarPicker)+'</span>'
     +'<input id="ps-adhkar-search" type="search" value="'+esc(psAdhkarQuery)
     +'" placeholder="اكتبي أول الذكر…" aria-label="ابحثي في '+psAdhkarSetLabel(psAdhkarPicker)+'"></label>'
     +'<div id="ps-adhkar-list">'+psAdhkarListHTML()+'</div></div>';
-}
-function psAdhkarCardHTML(){
-  function tab(set){
-    var count=psAdhkarCards(set).length;
-    return '<button type="button" class="xp-btn" data-ps-action="adhkar-picker" data-ps-set="'+set
-      +'" aria-pressed="'+(psAdhkarPicker===set?"true":"false")+'">'
-      +psAdhkarSetLabel(set)+(count?' ('+arNum(count)+' ذكرًا)':"")+'</button>';
-  }
-  return '<div class="xp-card"><h3 class="ps-adhkar-title">إضافة أذكار مختارة</h3>'
-    +'<p class="ps-adhkar-note">اختاري الأذكار التي تريدينها من أذكار الصباح أو المساء، ويُحفظ كل ذكر في قسمه داخل مساحتك.</p>'
-    +'<div class="ps-adhkar-tabs">'+tab("sabah")+tab("masaa")
-    +(psAdhkarPicker?'<button type="button" class="xp-btn" data-ps-action="adhkar-close">إغلاق القائمة</button>':"")
-    +'</div>'+psAdhkarPickerHTML()+'</div>';
 }
 function psAddAdhkar(set,index){
   var c=psAdhkarCards(set)[index];
   if(!c) return;
   var title="الذكر "+arNum(index+1)+" من "+psAdhkarSetLabel(set);
   if(psAdhkarIsAdded(set,index)){
-    psStatus="«"+title+"» مضاف إلى مساحتك أصلًا.";
+    psStatus="مضاف أصلًا ✓";
     psError="";
     renderPersonal();
     return;
@@ -2356,7 +2373,7 @@ function psAddAdhkar(set,index){
   psTx("readwrite",function(store){ return store.put(record); })
     .then(function(){ return psLoadAll(); })
     .then(function(){
-      psStatus="تمت إضافة «"+title+"» إلى "+psPlaceLabel(set)+" في مساحتك، وستجدينه هنا كل يوم.";
+      psStatus="تمت الإضافة ✓";
       psError="";
       renderPersonal();
       restoreScroll();
@@ -2369,7 +2386,7 @@ function psAddAdhkar(set,index){
 function psAddWriting(){
   var text=psWritingText.trim();
   if(!text){
-    psError="اكتبي الدعاء أو الذكر أولًا ثم اضغطي «حفظ الكتابة».";
+    psError="اكتبي النص أولًا.";
     psStatus="";
     renderPersonal();
     return;
@@ -2380,7 +2397,8 @@ function psAddWriting(){
     renderPersonal();
     return;
   }
-  var section=(psWritingSection==="masaa"||psWritingSection==="images")?psWritingSection:"sabah";
+  var section=(psOpenSection==="sabah"||psOpenSection==="masaa"||psOpenSection==="images")
+    ?psOpenSection:((psWritingSection==="masaa"||psWritingSection==="images")?psWritingSection:"sabah");
   var firstLine=text.split(/\n/)[0].trim();
   var record={
     id:"writing-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
@@ -2392,7 +2410,8 @@ function psAddWriting(){
     .then(function(){ return psLoadAll(); })
     .then(function(){
       psWritingText="";
-      psStatus="تم حفظ كتابتك في "+psPlaceLabel(section)+" على هذا الجهاز.";
+      psTextOpen=false;
+      psStatus="تم الحفظ ✓";
       psError="";
       renderPersonal();
       psScrollToSection(section);
@@ -2408,12 +2427,6 @@ function psRangeLabel(im){
   }
   if(im.ayahFrom===im.ayahTo) return "الآية "+arNum(im.ayahFrom);
   return "الآيات "+arNum(im.ayahFrom)+"–"+arNum(im.ayahTo);
-}
-function psPlaceOptions(selected){
-  return [["sabah","قسم أذكار الصباح"],["masaa","قسم أذكار المساء"],["images","الواجهة الأساسية لمساحتي"]]
-    .map(function(o){
-      return '<option value="'+o[0]+'"'+(selected===o[0]?" selected":"")+'>'+o[1]+'</option>';
-    }).join("");
 }
 function psItemHTML(entry,position){
   var im=entry.im, i=entry.index;
@@ -2453,30 +2466,118 @@ function psItemHTML(entry,position){
   html+='</div></div></article>';
   return html;
 }
+function psIcon(name){
+  var paths={
+    quran:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    sabah:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    masaa:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/>',
+    images:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    text:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    list:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+    back:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
+    +' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.images)+'</svg>';
+}
+function psStatusHTML(){
+  var html="";
+  if(psStatus) html+='<p class="xp-status" role="status" style="text-align:center">'+esc(psStatus)+'</p>';
+  if(psError) html+='<p class="xp-error" role="alert" style="text-align:center">'+esc(psError)+'</p>';
+  return html;
+}
+function psHomeHTML(){
+  var keys=["quran","sabah","masaa","images"];
+  var html='<h2>مساحتي الشخصية</h2><div class="ps-home-grid">';
+  keys.forEach(function(key){
+    var items=psItemsInSection(key);
+    var done=(key==="sabah"||key==="masaa") && psIsDoneToday(key);
+    html+='<button type="button" class="ps-section-card" data-ps-action="open-section" data-ps-section="'+key+'"'
+      +' aria-label="'+esc(psSectionTitle(key))+(items.length?'، '+arNum(items.length)+(items.length===1?' عنصر':' عناصر'):'')
+      +(done?'، تمت قراءتها اليوم':'')+'">'
+      +(done?'<span class="ps-done-check" aria-hidden="true">✓</span>':"")
+      +(items.length?'<span class="ps-section-badge" aria-hidden="true">'+arNum(items.length)+'</span>':"")
+      +psIcon(key)+'<span>'+esc(psSectionTitle(key))+'</span></button>';
+  });
+  html+='</div>';
+  if(psImages.length){
+    var lastId=psLastId();
+    var hasLast=psImages.some(function(im){ return im.id===lastId; });
+    html+='<div class="ps-actions" style="margin-top:1.1rem">'
+      +'<button type="button" class="xp-btn" data-ps-action="read-first">بدء القراءة من أول المساحة</button>';
+    if(hasLast)
+      html+='<button type="button" class="xp-btn" data-ps-action="read-last">أكمل من آخر ما قرأت</button>';
+    html+='</div>';
+  }
+  html+=psStatusHTML();
+  return html;
+}
+function psTextPanelHTML(key){
+  if(!psTextOpen) return "";
+  var isAdhkar=(key==="sabah"||key==="masaa");
+  var html='<div class="xp-card ps-text-panel">';
+  if(isAdhkar){
+    html+='<div class="ps-text-tabs">'
+      +'<button type="button" class="ps-icon-btn" data-ps-action="text-mode" data-ps-mode="choose"'
+      +' aria-pressed="'+(psTextMode==="choose"?"true":"false")+'" aria-label="اختيار ذكر" title="اختيار ذكر">'
+      +psIcon("list")+'</button>'
+      +'<button type="button" class="ps-icon-btn" data-ps-action="text-mode" data-ps-mode="write"'
+      +' aria-pressed="'+(psTextMode==="write"?"true":"false")+'" aria-label="كتابة نص" title="كتابة نص">'
+      +psIcon("text")+'</button></div>';
+  }
+  if(isAdhkar && psTextMode==="choose"){
+    html+=psAdhkarPickerHTML();
+  }else{
+    html+='<textarea id="ps-writing-input" class="ps-writing-input" rows="4"'
+      +' placeholder="اكتبي هنا…" aria-label="نص الدعاء أو الذكر">'+esc(psWritingText)+'</textarea>'
+      +'<div class="ps-save-row"><button type="button" class="ps-icon-btn" data-ps-action="add-writing"'
+      +' aria-label="حفظ النص" title="حفظ النص">'+psIcon("check")+'</button></div>';
+  }
+  html+='</div>';
+  return html;
+}
+function psAddIconsHTML(key){
+  return '<div class="ps-add-icons">'
+    +'<button type="button" class="ps-icon-btn" data-ps-action="add-image"'
+    +' aria-label="إضافة صورة" title="إضافة صورة"'+(psBusy?' disabled':"")+'>'
+    +psIcon("images")+'<span class="ps-icon-plus" aria-hidden="true">+</span></button>'
+    +'<button type="button" class="ps-icon-btn" data-ps-action="toggle-text"'
+    +' aria-label="إضافة نص" title="إضافة نص" aria-expanded="'+(psTextOpen?"true":"false")+'"'
+    +' aria-pressed="'+(psTextOpen?"true":"false")+'">'
+    +psIcon("text")+'<span class="ps-icon-plus" aria-hidden="true">+</span></button>'
+    +'</div>'
+    +'<input id="ps-file-input" type="file" accept="image/*" multiple hidden'+(psBusy?" disabled":"")+'>'
+    +psTextPanelHTML(key);
+}
+function psQuranAddHTML(){
+  return '<div class="xp-card"><div class="xp-reciter-row" style="margin:0 0 .9rem">'+xpReciterSelectHTML()+'</div>'
+    +'<div class="ps-search-row">'
+    +'<label class="ps-search-field">إضافة سورة أو آية بالبحث'
+    +'<input id="ps-search-input" type="search" value="'+esc(psSearchQuery)
+    +'" placeholder="اكتبي اسم السورة أو آية الكرسي…" aria-label="ابحثي باسم السورة أو آية الكرسي"></label>'
+    +'<button type="button" class="xp-btn xp-btn-primary" data-ps-action="search">ابحثي</button>'
+    +'</div><div id="ps-search-results">'+psResultsHTML()+'</div></div>';
+}
 function psSectionHTML(key){
   var items=psItemsInSection(key);
-  if(key==="images" && !items.length) return "";
-  var hasWriting=items.some(function(x){ return x.im.kind==="writing"; });
-  var title=key==="images"
-    ?(hasWriting?"قسم الصور والكتابات":"قسم الصور")
-    :psPlaceLabel(key);
+  var title=psSectionTitle(key);
   var isAdhkar=(key==="sabah"||key==="masaa");
   var done=isAdhkar && psIsDoneToday(key);
   var html='<section class="ps-section" aria-label="'+esc(title)+'">'
-    +'<div class="ps-section-head"><h3>'+esc(title)+'</h3>'
-    +(done?'<span class="ps-done-check" role="img" aria-label="تمت قراءتها اليوم">✓</span>':"")
-    +'<span class="ps-section-count">'
-    +(items.length?arNum(items.length)+(items.length===1?" عنصر":" عناصر"):"لا شيء هنا بعد")
-    +'</span></div>';
+    +'<div class="ps-inside-head">'
+    +'<button type="button" class="ps-icon-btn" data-ps-action="back-sections"'
+    +' aria-label="رجوع لأقسام مساحتي" title="رجوع">'+psIcon("back")+'</button>'
+    +'<h2>'+esc(title)+'</h2>'
+    +'<span class="ps-inside-count">'
+    +(done?'<span class="ps-done-check" role="img" aria-label="تمت قراءتها اليوم">✓</span> ':"")
+    +(items.length?arNum(items.length):"")+'</span></div>';
+  if(key==="quran") html+=psQuranAddHTML();
+  else html+=psAddIconsHTML(key);
+  html+=psStatusHTML();
   if(items.length){
     html+='<div class="ps-grid">'
       +items.map(function(entry,idx){ return psItemHTML(entry,idx); }).join("")
       +'</div>';
-  }else{
-    var emptyNote=key==="quran"
-      ?"أضيفي سورة أو آية بالبحث أعلاه، وستظهر هنا في قسم القرآن."
-      :"اختاري أذكارًا من "+psAdhkarSetLabel(key)+" أعلاه، أو اكتبي دعاءك بنفسك، أو أضيفي صورة وحددي مكانها هنا.";
-    html+='<p class="ps-section-empty">'+emptyNote+'</p>';
   }
   if(isAdhkar && items.length){
     html+='<button type="button" class="adhkar-done-btn ps-done-btn'+(done?" pressed":"")+'"'
@@ -2491,46 +2592,7 @@ function psSectionHTML(key){
 function renderPersonal(){
   var panel=document.getElementById("ps-panel");
   if(!panel) return;
-  var lastId=psLastId();
-  var hasLast=psImages.some(function(im){ return im.id===lastId; });
-  var html='<h2>مساحتي الشخصية</h2>'
-    +'<p class="xp-sub">إضافاتك مرتبة في أقسام: القرآن، وأذكار الصباح، وأذكار المساء، والصور. ويُحفظ كل اختيار في قسمه على جهازك كما اخترتِه.</p>'
-    +'<div class="xp-card"><div class="xp-reciter-row" style="margin:0 0 .9rem">'+xpReciterSelectHTML()+'</div>'
-    +'<div class="ps-search-row">'
-    +'<label class="ps-search-field">إضافة سورة أو آية بالبحث'
-    +'<input id="ps-search-input" type="search" value="'+esc(psSearchQuery)
-    +'" placeholder="اكتبي اسم السورة أو آية الكرسي…" aria-label="ابحثي باسم السورة أو آية الكرسي"></label>'
-    +'<button type="button" class="xp-btn xp-btn-primary" data-ps-action="search">ابحثي</button>'
-    +'</div><div id="ps-search-results">'+psResultsHTML()+'</div></div>'
-    +psAdhkarCardHTML()
-    +'<div class="xp-card"><h3 class="ps-adhkar-title">كتابة شخصية</h3>'
-    +'<p class="ps-adhkar-note">اكتبي دعاءً أو ذكرًا بنفسك واحفظيه لديك، وحدّدي أين يُحفظ: في أذكار الصباح أو أذكار المساء أو الواجهة الأساسية لمساحتي.</p>'
-    +'<label class="ps-search-field">نص الدعاء أو الذكر'
-    +'<textarea id="ps-writing-input" class="ps-writing-input" rows="4" placeholder="اكتبي هنا…" aria-label="نص الدعاء أو الذكر">'+esc(psWritingText)+'</textarea></label>'
-    +'<div class="ps-place-row">'
-    +'<label class="ps-place-field">مكان الحفظ<select id="ps-writing-section" aria-label="مكان حفظ الكتابة">'+psPlaceOptions(psWritingSection)+'</select></label>'
-    +'<button type="button" class="xp-btn xp-btn-primary" data-ps-action="add-writing">حفظ الكتابة</button>'
-    +'</div></div>'
-    +'<div class="xp-card"><h3 class="ps-adhkar-title">إضافة صورة من الاستوديو</h3>'
-    +'<p class="ps-adhkar-note">اختاري صورة فيها ذكر أو ما تريدين قراءته كل يوم، وحدّدي مكانها قبل الإضافة: أذكار الصباح أو أذكار المساء أو الواجهة الأساسية لمساحتي.</p>'
-    +'<div class="ps-place-row">'
-    +'<label class="ps-place-field">مكان الصورة<select id="ps-image-section" aria-label="مكان الصورة">'+psPlaceOptions(psImageSection)+'</select></label>'
-    +'<label class="xp-btn xp-btn-primary ps-add" for="ps-file-input"'+(psBusy?' aria-disabled="true"':"")+'>إضافة صور</label>'
-    +'<input id="ps-file-input" type="file" accept="image/*" multiple hidden'+(psBusy?" disabled":"")+'>'
-    +'</div>';
-  if(psImages.length){
-    html+='<div class="ps-actions" style="margin-top:.9rem">'
-      +'<button type="button" class="xp-btn" data-ps-action="read-first">بدء القراءة من أول المساحة</button>';
-    if(hasLast)
-      html+='<button type="button" class="xp-btn" data-ps-action="read-last">أكمل من آخر ما قرأت</button>';
-    html+='</div>'
-      +'<p class="ps-count">لديك '+arNum(psImages.length)+' في مساحتك على هذا الجهاز</p>';
-  }
-  html+='</div>';
-  if(psStatus) html+='<p class="xp-status" role="status" style="text-align:center">'+esc(psStatus)+'</p>';
-  if(psError) html+='<p class="xp-error" role="alert" style="text-align:center">'+esc(psError)+'</p>';
-  html+=psSectionHTML("quran")+psSectionHTML("sabah")+psSectionHTML("masaa")+psSectionHTML("images");
-  panel.innerHTML=html;
+  panel.innerHTML=psOpenSection?psSectionHTML(psOpenSection):psHomeHTML();
 }
 function psOpenViewer(index){
   if(!psImages.length || !psImages[index]) return;
@@ -2662,7 +2724,43 @@ function bindPersonal(panel){
     var btn=e.target.closest?e.target.closest("[data-ps-action]"):null;
     if(!btn) return;
     var action=btn.getAttribute("data-ps-action");
-    if(action==="open") psOpenViewer(Number(btn.getAttribute("data-ps-index"))||0);
+    if(action==="open-section"){
+      psOpenSection=btn.getAttribute("data-ps-section");
+      psTextOpen=false; psAdhkarPicker=null; psAdhkarQuery="";
+      psConfirmDeleteId=null; psStatus=""; psError="";
+      renderPersonal(); scrollTop();
+    }
+    else if(action==="back-sections"){
+      psOpenSection=null;
+      psTextOpen=false; psAdhkarPicker=null; psAdhkarQuery="";
+      psConfirmDeleteId=null; psStatus=""; psError="";
+      renderPersonal(); scrollTop();
+    }
+    else if(action==="add-image"){
+      var fileInput=document.getElementById("ps-file-input");
+      if(fileInput && !psBusy) fileInput.click();
+    }
+    else if(action==="toggle-text"){
+      psTextOpen=!psTextOpen;
+      if(psTextOpen){
+        if(psOpenSection==="sabah"||psOpenSection==="masaa"){
+          psTextMode="choose"; psAdhkarPicker=psOpenSection;
+        }else{
+          psTextMode="write"; psAdhkarPicker=null;
+        }
+        psAdhkarQuery="";
+      }else{
+        psAdhkarPicker=null; psAdhkarQuery="";
+      }
+      renderPersonal();
+    }
+    else if(action==="text-mode"){
+      psTextMode=btn.getAttribute("data-ps-mode")==="write"?"write":"choose";
+      psAdhkarPicker=psTextMode==="choose"?psOpenSection:null;
+      psAdhkarQuery="";
+      renderPersonal();
+    }
+    else if(action==="open") psOpenViewer(Number(btn.getAttribute("data-ps-index"))||0);
     else if(action==="read-first") psOpenViewer(0);
     else if(action==="read-last"){
       var idx=psImages.findIndex(function(im){ return im.id===psLastId(); });
@@ -2679,11 +2777,12 @@ function bindPersonal(panel){
     }
     else if(action==="adhkar-picker"){
       var adhkarSet=btn.getAttribute("data-ps-set");
-      psAdhkarPicker=(psAdhkarPicker===adhkarSet?null:adhkarSet);
+      psOpenSection=adhkarSet; psTextOpen=true; psTextMode="choose";
+      psAdhkarPicker=adhkarSet;
       psAdhkarQuery="";
       renderPersonal();
     }
-    else if(action==="adhkar-close"){ psAdhkarPicker=null; psAdhkarQuery=""; renderPersonal(); }
+    else if(action==="adhkar-close"){ psTextOpen=false; psAdhkarPicker=null; psAdhkarQuery=""; renderPersonal(); }
     else if(action==="add-adhkar"){
       psAddAdhkar(btn.getAttribute("data-ps-set"),Number(btn.getAttribute("data-ps-index"))||0);
     }
@@ -2691,7 +2790,7 @@ function bindPersonal(panel){
     else if(action==="adhkar-done"){
       var doneSet=btn.getAttribute("data-ps-set");
       psMarkDone(doneSet);
-      psStatus="تم بحمد الله، أتممتِ "+psAdhkarSetLabel(doneSet)+" في مساحتك اليوم ✓";
+      psStatus="تم بحمد الله ✓";
       psError="";
       var scroller=document.querySelector("[data-generated-space-root]");
       var y=scroller?scroller.scrollTop:(window.scrollY||0);
@@ -2740,7 +2839,7 @@ function bindPersonal(panel){
     if(e.target.id==="ps-image-section") psImageSection=e.target.value;
     if(e.target.id==="ps-writing-section") psWritingSection=e.target.value;
     if(e.target.id==="ps-file-input"){
-      psAddFiles(e.target.files,psImageSection);
+      psAddFiles(e.target.files,psOpenSection||psImageSection);
       e.target.value="";
     }
   });
@@ -2755,7 +2854,7 @@ function bindPersonal(panel){
       var doneSet=btn.getAttribute("data-ps-set");
       psMarkDone(doneSet);
       psCloseViewer();
-      psStatus="تم بحمد الله، أتممتِ "+psAdhkarSetLabel(doneSet)+" في مساحتك اليوم ✓";
+      psStatus="تم بحمد الله ✓";
       psError="";
       renderPersonal();
       psScrollToSection(doneSet);
@@ -2841,6 +2940,7 @@ function openExtra(which){
     });
   }else{
     psStatus=""; psError=""; psConfirmDeleteId=null; psAdhkarPicker=null; psAdhkarQuery="";
+    psOpenSection=null; psTextOpen=false;
     renderPersonal();
     psEnsureChapters().then(function(){
       if(activeExtra==="ps") renderPersonal();
@@ -4339,7 +4439,7 @@ setTimeout(checkAlerts,3000);
      وتوسيطه عموديًا، دون تغيير منظور الجوال */
   @media (min-width:768px){
     #home-panel{position:relative;max-width:68rem;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem calc(2.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .wird-top{position:absolute;top:1.4rem;inset-inline-end:2.5rem}
+    .wird-top{position:absolute;z-index:5;top:1.4rem;inset-inline-end:2.5rem}
     .wird-hero{padding-top:0}
     .wird-name{font-size:clamp(6.5rem,min(13vw,17vh),10rem);line-height:1.5;padding-top:.22em;margin:0}
     .wird-ornament{margin:.6rem auto 2rem}
@@ -4539,9 +4639,9 @@ syncBtn();
      حتى يسهل ضغطها على الجوال، بلا أي نص أو أيقونة تدل عليها */
   .wird-ornament span{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .wird-ornament span::after{content:"";position:absolute;inset:-1.3rem}
-  #owner-dash-btn,#owner-dash-btn-bar{display:none;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.9rem;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.45rem 1rem;cursor:pointer;min-height:2.6rem}
-  #owner-dash-btn.show,#owner-dash-btn-bar.show{display:inline-flex}
-  #owner-dash-btn svg,#owner-dash-btn-bar svg{width:18px;height:18px}
+  /* لا زر لوحة ظاهر في الواجهة أبدًا بطلب المالكة؛ مدخلها الوحيد
+     النقطة الذهبية تحت اسم «وِرْد» */
+  #owner-dash-btn,#owner-dash-btn-bar{display:none!important}
   .wird-top{gap:.5rem}
   #owner-announcements{display:grid;gap:.7rem;margin:0 0 1rem;width:100%}
   .owner-announcement{background:var(--accent-soft);border:1px solid var(--gold);border-radius:1.25rem;padding:.9rem 1.1rem;text-align:center;color:var(--text)}
@@ -4615,9 +4715,10 @@ syncBtn();
    الرئيسية مباشرة بلا أي حساب وبلا صفحة دخول وبلا أي أيقونة
    دخول ظاهرة، والمالكة تضغط النقطة التي تحت اسم «وِرْد» في
    الرئيسية فتنفتح لها خانة تسجيل دخول المالكة وتسجل بحسابها
-   مرة واحدة. جلسة المالكة محفوظة بـ Local Persistence فيظهر
-   زر اللوحة لها وحدها في الزيارات التالية ما دامت الجلسة
-   صالحة، وتسجيل خروجها اليدوي يرجعها لوضع الزائر وتعود
+   مرة واحدة. جلسة المالكة محفوظة بـ Local Persistence فتفتح
+   لها اللوحة مباشرة عند ضغط النقطة في الزيارات التالية ما دامت
+   الجلسة صالحة، دون أي زر لوحة ظاهر في الواجهة أبدًا، وتسجيل
+   خروجها اليدوي يرجعها لوضع الزائر وتعود
    النقطة هي طريقة الدخول. أي حساب آخر يُرفض ويُسجَّل خروجه.
    المحتوى العام المنشور في wird/site، والنسخة الكاملة وفيها
    العناصر المخفية في wird/admin الذي لا يقرؤه إلا حساب المالكة.
@@ -4751,6 +4852,7 @@ function refreshClaims(user,force){
 var authUser=null, db=null, content=null, draft=null, dirty=false, sdkPromise=null, contentLoaded=false;
 var ownerClaims={admin:false,checked:false}, privateLoaded=false;
 var authResolved=false;
+var pendingOwnerEntry=false;
 try{ localStorage.removeItem("wird-guest-choice-v1"); }catch(e){}
 
 function loadLocal(){ try{ var v=JSON.parse(localStorage.getItem(LOCAL_KEY)||"{}"); return (v&&typeof v==="object")?v:{}; }catch(e){ return {}; } }
@@ -5310,6 +5412,7 @@ function initFirebase(cfg){
       refreshDashButtons();
       hideLoginForm();
       loadPrivateContent();
+      if(pendingOwnerEntry){ pendingOwnerEntry=false; openDashboard(); }
      });
     });
    }
@@ -5395,39 +5498,32 @@ function isOwner(){
  return !!(authUser&&(ownerClaims.admin||isOwnerEmail(authUser.email)));
 }
 function refreshDashButtons(){
+ /* لا زر لوحة ظاهر في الواجهة أبدًا، لا للزوار ولا للمالكة؛
+    أي زر قديم يُحذف من الصفحة فورًا. */
  ["owner-dash-btn","owner-dash-btn-bar"].forEach(function(id){
   var b=document.getElementById(id);
-  if(b) b.classList.toggle("show",isOwner());
+  if(b&&b.parentNode) b.parentNode.removeChild(b);
  });
 }
 function ensureDashButtons(){
  ensureCommentsButton();
- var top=document.querySelector("#wird-hero .wird-top");
- if(top&&!document.getElementById("owner-dash-btn")){
-  var b=el("button",null,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg><span>لوحة التحكم</span>');
-  b.type="button"; b.id="owner-dash-btn";
-  b.addEventListener("click",openDashboard);
-  top.insertBefore(b,top.firstChild);
- }
- /* مدخل المالكة الوحيد: الضغط على النقطة التي تحت اسم
-    «وِرْد» يفتح خانة تسجيل دخول المالكة، بلا أي نص أو أيقونة
-    ظاهرة تدل عليها. إن كانت مسجلة أصلًا فلا يفتح شيء، وزر
-    اللوحة ظاهر لها وحدها. يُربط مرة واحدة لكل نقطة، ويُعاد
-    الربط إن أُعيد بناء الترويسة. */
+ refreshDashButtons();
+ /* مدخل المالكة الوحيد: الضغط على النقطة الذهبية تحت اسم
+    «وِرْد». إن كانت جلستها محفوظة تنفتح اللوحة مباشرة، وإلا
+    تنفتح خانة تسجيل الدخول، وبعد الدخول تنفتح اللوحة مباشرة.
+    لا نص ولا أيقونة ولا زر يدل على اللوحة في الواجهة. */
  var dot=document.querySelector("#wird-hero .wird-ornament span");
  if(dot&&!dot.getAttribute("data-owner-entry")){
   dot.setAttribute("data-owner-entry","1");
-  dot.addEventListener("click",function(){ if(!isOwner()) showLoginForm(); });
+  dot.addEventListener("click",function(){
+   if(isOwner()){ openDashboard(); return; }
+   pendingOwnerEntry=true;
+   if(config&&!authResolved){
+    try{ initFirebase(config).catch(function(){}); }catch(e){}
+   }
+   showLoginForm();
+  });
  }
- var bar=document.getElementById("home-backbar");
- if(bar&&!document.getElementById("owner-dash-btn-bar")){
-  var b2=el("button",null,"<span>لوحة التحكم</span>");
-  b2.type="button"; b2.id="owner-dash-btn-bar";
-  b2.addEventListener("click",openDashboard);
-  var theme=bar.querySelector(".theme-toggle");
-  if(theme) bar.insertBefore(b2,theme); else bar.appendChild(b2);
- }
- refreshDashButtons();
 }
 function buildLogin(){
  if(loginOverlay) return;
@@ -5447,7 +5543,7 @@ function buildLogin(){
   +"</div>"
   +'<div class="owner-status" id="owner-login-status" role="status"></div>';
  loginStatus=sheet.querySelector("#owner-login-status");
- sheet.querySelector(".owner-x").addEventListener("click",hideLoginForm);
+ sheet.querySelector(".owner-x").addEventListener("click",function(){ pendingOwnerEntry=false; hideLoginForm(); });
  sheet.querySelector("#owner-signin").addEventListener("click",function(){ ownerAuth(); });
  ["#owner-email","#owner-pass"].forEach(function(sel){
   sheet.querySelector(sel).addEventListener("keydown",function(e){
@@ -5508,6 +5604,8 @@ function ownerAuth(){
   setLoginStatus("",false);
   var p=loginOverlay.querySelector("#owner-pass"); if(p) p.value="";
   hideLoginForm();
+  pendingOwnerEntry=false;
+  openDashboard();
  }).catch(function(err){
   setLoginStatus(firebaseError(err,"تعذّر الدخول."),true);
  }).then(function(){
@@ -5515,8 +5613,9 @@ function ownerAuth(){
  });
 }
 function ownerSignOut(){
- /* الخروج اليدوي يخفي زر اللوحة ويرجعها لوضع الزائر، وتعود
-    النقطة تحت اسم «وِرْد» هي طريقة الدخول من جديد */
+ /* الخروج اليدوي يرجعها لوضع الزائر، وتعود النقطة تحت اسم
+    «وِرْد» هي طريقة الدخول من جديد */
+ pendingOwnerEntry=false;
  authUser=null; ownerClaims={admin:false,checked:false}; privateLoaded=false;
  refreshDashButtons();
  if(dashOverlay) closeOverlay(dashOverlay);
@@ -5866,13 +5965,13 @@ function renderLink(){
   +"<li>ارجعي إلى هذه اللوحة واضغطي «تحديث صلاحية Admin الآن» أعلاه. <b>لا تنشري قواعد الأمان قبل أن تظهر صلاحية Admin «مفعّلة ✓»</b>، حتى لا تُقفلي خارج الحفظ. السكربت نفسه وثّق إيميلك أيضًا، فلا تحتاجين رابط توثيق الإيميل.</li>"
   +"<li>بعد ظهور Admin مفعّلة: انسخي قواعد الأمان أسفل والصقيها في Firebase Console ثم Firestore Database ثم Rules، واستبدلي كل ما فيها، ثم اضغطي Publish.</li>"
   +"<li>ارجعي للوحة واضغطي «حفظ ونشر» مرة واحدة: تُحفظ النسخة الكاملة وفيها العناصر المخفية في مستند خاص لا يقرؤه الزوار، ويُنشر للزوار المحتوى الظاهر فقط، فتُزال أي عناصر مخفية من المستند العام إن كانت فيه.</li>"
-  +"<li>بعد التأكد أيامًا أن الدخول والحفظ يعملان بصلاحية Admin، احذفي المسار الاحتياطي المؤقت من القواعد: احذفي دالة isOwnerEmailFallback واجعلي isOwner ترجع isAdmin() فقط كما هو مكتوب في تعليق القواعد، ثم Publish واختبري الحفظ مرة أخرى وأن زر اللوحة ظاهر لك وحدك.</li>"
+  +"<li>بعد التأكد أيامًا أن الدخول والحفظ يعملان بصلاحية Admin، احذفي المسار الاحتياطي المؤقت من القواعد: احذفي دالة isOwnerEmailFallback واجعلي isOwner ترجع isAdmin() فقط كما هو مكتوب في تعليق القواعد، ثم Publish واختبري الحفظ مرة أخرى وأن الضغط على النقطة تحت اسم «وِرْد» يفتح اللوحة لك وحدك دون أي زر ظاهر في الواجهة.</li>"
   +"</ol>"
   +"<h3>اختبار الحماية بعد نشر القواعد</h3>"
   +'<ol class="owner-steps">'
   +"<li>افتحي الموقع في متصفح خاص: تدخل الرئيسية مباشرة بلا أي صفحة دخول وبلا أي حساب، ولا يظهر زر لوحة التحكم، والمحتوى المنشور ظاهر، ولا أي أيقونة أو نص دخول ظاهر في أي مكان.</li>"
   +"<li>في Firebase Console ثم Firestore Database ثم Rules اضغطي Rules Playground: قراءة (get) للمستند wird/site دون تسجيل دخول مسموحة، وقراءة wird/admin دون تسجيل مرفوضة، وكتابة (update) على wird/site دون تسجيل مرفوضة، وبإيميل غير إيميلك مرفوضة، وبصلاحية Admin مسموحة (إن ظهرت خانة Custom claims ضعي فيها <span dir=\"ltr\">{\"admin\": true}</span>). وفي محاكاة الكتابة ضعي في خانة بيانات المستند هذا المثال كاملًا لأن القواعد تتحقق من الحقول والأنواع: <span dir=\"ltr\">{\"version\":1,\"siteName\":\"وِرْد\",\"colors\":{\"accent\":\"#7A2E3F\",\"bg\":\"#FAF1E6\",\"surface\":\"#FFF9F1\",\"text\":\"#4A2C20\",\"gold\":\"#A87F35\"},\"announcements\":[],\"sections\":[],\"customSections\":[],\"adhkar\":{\"sabah\":[],\"masaa\":[]},\"khatm\":{\"intro\":\"\",\"note\":\"\",\"text\":\"\"},\"duas\":[],\"updatedAt\":\"2026-01-01T00:00:00.000Z\"}</span></li>"
-  +"<li>من جهازك في متصفح خاص: اضغطي النقطة التي تحت اسم «وِرْد» في الصفحة الرئيسية فتنفتح خانة تسجيل دخول المالكة، وحاولي الدخول بأي إيميل آخر فيُرفض ولا تُفتح اللوحة، ثم ادخلي بإيميلك وكلمة مرورك فيظهر زر اللوحة لك وحدك. أغلقي الموقع وافتحيه فيدخلك مباشرة دون كلمة مرور، وعدّلي تعديلًا صغيرًا واضغطي «حفظ ونشر» للتأكد أن الحفظ يعمل. ثم سجّلي الخروج من اللوحة وأعيدي الفتح فيعود الجهاز لوضع الزائر: الرئيسية مباشرة وبلا زر لوحة، والنقطة تحت اسم «وِرْد» هي طريقة الدخول من جديد.</li>"
+  +"<li>من جهازك في متصفح خاص: اضغطي النقطة التي تحت اسم «وِرْد» في الصفحة الرئيسية فتنفتح خانة تسجيل دخول المالكة، وحاولي الدخول بأي إيميل آخر فيُرفض ولا تُفتح اللوحة، ثم ادخلي بإيميلك وكلمة مرورك فتنفتح اللوحة مباشرة. أغلقي الموقع وافتحيه واضغطي النقطة فتنفتح اللوحة مباشرة دون كلمة مرور ودون أي زر ظاهر، وعدّلي تعديلًا صغيرًا واضغطي «حفظ ونشر» للتأكد أن الحفظ يعمل. ثم سجّلي الخروج من اللوحة وأعيدي الفتح فيعود الجهاز لوضع الزائر: الرئيسية مباشرة وبلا زر لوحة، والنقطة تحت اسم «وِرْد» هي طريقة الدخول من جديد.</li>"
   +"</ol>");
  dashBody.appendChild(steps);
  var scriptCard=el("div","owner-card","<h3>سكربت تعيين Admin وتوثيق الإيميل في Cloud Shell</h3><p>يُشغَّل مرة واحدة بحسابك أنتِ في Google Cloud Shell، ويعيّن admin=true ويوثّق إيميلك (emailVerified=true) لحسابك وحدك في نفس التشغيل، فلا تحتاجين رابط توثيق الإيميل. لا مفتاح سري فيه ولا يُرسل لأحد.</p>");
@@ -5997,11 +6096,12 @@ function openCustomSection(s){
  openOverlay(customOverlay);
 }
 
-/* مدخل المالكة هو النقطة تحت اسم «وِرْد» بطلبها، وزر اللوحة
-   يظهر للمالكة وحدها بعد التحقق من حسابها وصلاحيتها. */
+/* مدخل المالكة هو النقطة تحت اسم «وِرْد» بطلبها فقط، ولا زر
+   لوحة ظاهر في الواجهة لا للزوار ولا للمالكة. */
 document.addEventListener("keydown",function(e){
  if(e.key!=="Escape") return;
  if(commentsOverlay&&commentsOverlay.classList.contains("open")) closeComments();
+ if(loginOverlay&&loginOverlay.classList.contains("open")) pendingOwnerEntry=false;
  [loginOverlay,dashOverlay,customOverlay].forEach(function(o){
   if(o&&o.classList.contains("open")) closeOverlay(o);
  });
@@ -6016,15 +6116,15 @@ var bootTimer=setInterval(function(){
  var homeReady=!!document.querySelector("#home-panel .home-grid");
  var bootKey=(homeReady?"home":"")+(prayerTagged?"-prayer":"");
  if(content&&!dirty&&homeReady&&bootKey!==bootAppliedFor){ bootAppliedFor=bootKey; applyContent(content); }
- if((document.getElementById("owner-dash-btn")&&document.querySelector('#home-panel .home-card[data-owner-key="prayer"]'))||bootTries>240){
+ if((document.querySelector('#wird-hero .wird-ornament span[data-owner-entry]')&&document.querySelector('#home-panel .home-card[data-owner-key="prayer"]'))||bootTries>240){
   clearInterval(bootTimer);
  }
 },250);
 ensureDashButtons();
 /* الزائر يدخل الرئيسية مباشرة بلا أي صفحة دخول وبلا أي أيقونة
    دخول ظاهرة، والمالكة تدخل بالضغط على النقطة تحت اسم
-   «وِرْد». جلستها المحفوظة تُستعاد تلقائيًا فيظهر زر اللوحة
-   لها وحدها دون طلب كلمة المرور مرة أخرى. */
+   «وِرْد». جلستها المحفوظة تُستعاد تلقائيًا فتفتح لها اللوحة
+   عند ضغط النقطة دون كلمة مرور ودون أي زر ظاهر. */
 if(config){
  /* Firebase يُحمَّل بعد استقرار الصفحة الأولى حتى لا يؤخر فتح الرئيسية،
     ويُحمَّل فورًا عند فتح التعليقات أو تسجيل الدخول قبل ذلك. */
@@ -6277,26 +6377,18 @@ setInterval(syncPrefsIfChanged, 15000);
 </script>
 <!--wird-fcm-end-->
 
-<!--wird-routes-privacy-address-start-->
+<!--wird-routes-start-->
 <style>
   .wird-footer{text-align:center;margin:1.6rem auto 0;max-width:34rem;color:var(--dim);font-size:.85rem;line-height:2}
-  .wird-footer button{font:inherit;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:.2rem .4rem;min-height:2.4rem}
-  .wird-privacy{position:fixed;inset:0;z-index:97;display:none;align-items:flex-end;justify-content:center;background:rgba(40,18,24,.45);padding:1rem}
-  .wird-privacy.open{display:flex}
-  .wird-privacy-sheet{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:1.4rem;max-width:36rem;width:100%;max-height:86vh;overflow:auto;padding:1.2rem 1.3rem calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-family:"Noto Kufi Arabic",system-ui,sans-serif;line-height:2}
-  .wird-privacy-sheet h2{color:var(--accent);margin:.2rem 0 .6rem;font-size:1.3rem}
-  .wird-privacy-sheet h3{color:var(--accent);margin:1rem 0 .3rem;font-size:1.02rem}
-  .wird-privacy-sheet p,.wird-privacy-sheet li{font-size:.94rem}
-  .wird-privacy-sheet ul{margin:.3rem 0;padding-inline-start:1.3rem}
-  .wird-privacy-x{float:inline-end;font:inherit;font-weight:700;border:1px solid var(--border);background:var(--surface-2);color:var(--accent);border-radius:999px;width:2.4rem;height:2.4rem;cursor:pointer}
-  .address-toggle{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.9rem;color:var(--accent);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;cursor:pointer;min-height:2.6rem}
 </style>
 <script>
 (function(){
 "use strict";
-/* ============ عناوين hash لكل قسم وسورة وذكر + الخصوصية والإسناد
-   + إعداد المخاطبة (أنتِ / أنتَ). الوضع الافتراضي فاتح كما هو،
-   ولا يتبع وضع الجهاز. ============ */
+/* ============ عناوين hash لكل قسم وسورة وذكر + سطر إسناد
+   المصادر في التذييل. الوضع الافتراضي فاتح كما هو، ولا يتبع
+   وضع الجهاز. المخاطبة و«الخصوصية والمصادر» محذوفتان من
+   الواجهة بطلب المالكة، والنصوص بصيغتها الأصلية أنتِ. ============ */
+try{ localStorage.removeItem("wird-address-v1"); }catch(e){}
 var SURAH_NAMES = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمٰن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 var ROUTES = {
   "": "home", "/": "home",
@@ -6400,7 +6492,6 @@ function applyRoute(hash){
     if(homeBtn && shown(document.getElementById("home-backbar"))) homeBtn.click();
     finish(); return;
   }
-  if(path==="/privacy"){ openPrivacy(); finish(); return; }
   if(path==="/comments"){
     waitFor(function(){ return document.getElementById("wird-comments-btn"); }).then(function(b){
       if(b) b.click(); finish();
@@ -6458,151 +6549,16 @@ window.addEventListener("hashchange",function(){
   if((location.hash||"#/")!==lastRoute) applyRoute(location.hash||"#/");
 });
 
-/* ---------- التذييل: الإسناد والخصوصية ---------- */
-var privacyBox=null;
-function buildPrivacy(){
-  if(privacyBox) return privacyBox;
-  privacyBox=document.createElement("div");
-  privacyBox.className="wird-privacy";
-  privacyBox.setAttribute("role","dialog");
-  privacyBox.setAttribute("aria-modal","true");
-  privacyBox.setAttribute("aria-label","الخصوصية والمصادر");
-  privacyBox.innerHTML=
-   '<div class="wird-privacy-sheet">'
-   +'<button type="button" class="wird-privacy-x" aria-label="إغلاق الخصوصية">✕</button>'
-   +'<h2>الخصوصية والمصادر</h2>'
-   +'<h3>ما يُحفظ على جهازك</h3>'
-   +'<p>يُحفظ على جهازك فقط (localStorage وقاعدة المتصفح): المظهر الفاتح أو الليلي، وموضع وقوفك وعلامات القراءة، وتقسيم الختمة، وإضافات «مساحتي» وصورها، ومدينة مواقيت الصلاة وإعدادات التنبيهات ومواقيت اليوم المخزّنة، وعلامة إتمام الأذكار، وصيغة المخاطبة التي تختارينها، وأوقات آخر تعليقات أرسلتِها لمنع الإغراق. حذف بيانات الموقع من المتصفح يمسحها.</p>'
-   +'<h3>ما يُرسل إلى خدمات خارجية</h3>'
-   +'<ul>'
-   +'<li><b>Aladhan</b> (api.aladhan.com): إحداثيات المدينة وطريقة الحساب لحساب مواقيت الصلاة، عند اختيار مدينة أو تحديث المواقيت.</li>'
-   +'<li><b>OpenStreetMap Nominatim</b>: الإحداثيات لمعرفة اسم المدينة، أو نص البحث عند البحث عن مدينة.</li>'
-   +'<li><b>Firebase Firestore</b>: محتوى الموقع المنشور، وتعليقات «رأيك يهمنا» (الاسم إن كتبتِه ونص التعليق ووقته)؛ ولا يظهر التعليق للزوار إلا بعد موافقة إدارة الموقع.</li>'
-   +'<li><b>إشعارات الصلاة (FCM)</b>: إن فعّلتِها يُحفظ رمز إشعار جهازك وتفضيلات التنبيه في مشروع Firebase الخاص بالتوكنات، لإرسال التنبيهات فقط.</li>'
-   +'<li><b>خوادم الصوت</b> (everyayah.com وcdn.mp3quran.net وcdn.mualim.app): تُطلب منها تلاوة الآيات عند تشغيل الصوت.</li>'
-   +'</ul>'
-   +'<p>لا يُطلب موقعك ولا إذن الإشعارات إلا بضغطتك، ولا حساب للزوار.</p>'
-   +'<h3>المصادر والإسناد</h3>'
-   +'<p>المواقيت: Aladhan • أسماء المدن: © OpenStreetMap contributors • نص المصحف بالرسم العثماني • الأذكار والأدعية موثّقة بمصادرها داخل أقسامها.</p>'
-   +'</div>';
-  privacyBox.addEventListener("click",function(e){ if(e.target===privacyBox) closePrivacy(); });
-  privacyBox.querySelector(".wird-privacy-x").addEventListener("click",closePrivacy);
-  document.body.appendChild(privacyBox);
-  return privacyBox;
-}
-function openPrivacy(){ buildPrivacy().classList.add("open"); }
-function closePrivacy(){
-  if(privacyBox) privacyBox.classList.remove("open");
-  if(location.hash==="#/privacy"){
-    try{ history.pushState(null,"","#/"); }catch(e){}
-    lastRoute="#/";
-  }
-}
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape" && privacyBox && privacyBox.classList.contains("open")) closePrivacy();
-});
+/* ---------- التذييل: سطر إسناد المصادر فقط كما هو،
+   و«الخصوصية والمصادر» محذوفة من الواجهة بطلب المالكة ---------- */
 function ensureFooter(){
   var home=document.getElementById("home-panel");
   if(!home || document.getElementById("wird-footer")) return !!home;
   var f=document.createElement("footer");
   f.id="wird-footer";
   f.className="wird-footer";
-  f.innerHTML='<p>المواقيت: Aladhan • أسماء المدن: © OpenStreetMap contributors • نص المصحف بالرسم العثماني</p>'
-    +'<button type="button" id="wird-privacy-btn">الخصوصية والمصادر</button>';
+  f.innerHTML='<p>المواقيت: Aladhan • أسماء المدن: © OpenStreetMap contributors • نص المصحف بالرسم العثماني</p>';
   home.appendChild(f);
-  f.querySelector("#wird-privacy-btn").addEventListener("click",function(){
-    try{ history.pushState(null,"","#/privacy"); }catch(e){}
-    lastRoute="#/privacy";
-    openPrivacy();
-  });
-  return true;
-}
-
-/* ---------- إعداد المخاطبة: أنتِ / أنتَ ---------- */
-var ADDR_KEY="wird-address-v1";
-var addressMode="f";
-try{ addressMode=localStorage.getItem(ADDR_KEY)==="m"?"m":"f"; }catch(e){}
-var FEM2MASC={
-  "اضغطي":"اضغط","اكتبي":"اكتب","اختاري":"اختر","حاولي":"حاول","تحققي":"تحقق",
-  "انتظري":"انتظر","عدّلي":"عدّل","احذفي":"احذف","انشري":"انشر","انسخي":"انسخ",
-  "الصقي":"الصق","افتحي":"افتح","سجّلي":"سجّل","أرسلي":"أرسل","جرّبي":"جرّب",
-  "فعّلي":"فعّل","تأكدي":"تأكد","ارجعي":"ارجع","ابحثي":"ابحث","اقرئي":"اقرأ",
-  "حدّدي":"حدّد","ضعي":"ضع","شغّلي":"شغّل","عطّلي":"عطّل","أنشئي":"أنشئ",
-  "راجعي":"راجع","وافقي":"وافق","اسمحي":"اسمح","احفظي":"احفظ","شاركينا":"شاركنا",
-  "قرأتِ":"قرأتَ","اخترتِ":"اخترتَ","أرسلتِ":"أرسلتَ","وقفتِ":"وقفتَ",
-  "أنتِ":"أنتَ","تشائين":"تشاء","تريدينها":"تريدها","تريدين":"تريد",
-  "تختارينه":"تختاره","تكتبينه":"تكتبه","فعّلتِها":"فعّلتها","كتبتِه":"كتبته",
-  "أرسلتِها":"أرسلتها","تختارينها":"تختارها"
-};
-var femKeys=Object.keys(FEM2MASC).sort(function(a,b){return b.length-a.length;});
-var originals=new WeakMap();
-function convertText(t){
-  var out=t;
-  femKeys.forEach(function(k){ out=out.split(k).join(FEM2MASC[k]); });
-  return out;
-}
-function excluded(node){
-  var el=node.nodeType===1?node:node.parentElement;
-  if(!el || !el.closest) return true;
-  return !!el.closest("#owner-dashboard,#owner-login,.quran-font,.adhkar-text,.qy-text,.ps-viewer-text,.owner-dua-text,.wird-address-toggle,script,style,textarea");
-}
-function applyAddress(root){
-  if(addressMode!=="m") return;
-  var walker=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);
-  var nodes=[];
-  while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(function(n){
-    if(excluded(n)) return;
-    if(!originals.has(n)) originals.set(n,n.nodeValue);
-    var converted=convertText(originals.get(n));
-    if(n.nodeValue!==converted) n.nodeValue=converted;
-  });
-  var els=(root||document).querySelectorAll("[aria-label],[placeholder],[title]");
-  Array.prototype.forEach.call(els,function(el){
-    if(excluded(el)) return;
-    ["aria-label","placeholder","title"].forEach(function(attr){
-      var v=el.getAttribute(attr);
-      if(!v) return;
-      var key=el.__addrOrig||(el.__addrOrig={});
-      if(!(attr in key)) key[attr]=v;
-      var converted=convertText(key[attr]);
-      if(v!==converted) el.setAttribute(attr,converted);
-    });
-  });
-}
-function restoreAddress(){
-  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  var nodes=[];
-  while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(function(n){
-    if(originals.has(n) && n.nodeValue!==originals.get(n)) n.nodeValue=originals.get(n);
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[aria-label],[placeholder],[title]"),function(el){
-    if(!el.__addrOrig) return;
-    for(var attr in el.__addrOrig) el.setAttribute(attr,el.__addrOrig[attr]);
-  });
-}
-function ensureAddressToggle(){
-  var top=document.querySelector("#wird-hero .wird-top");
-  if(!top || document.getElementById("wird-address-btn")) return !!top;
-  var b=document.createElement("button");
-  b.type="button";
-  b.id="wird-address-btn";
-  b.className="address-toggle wird-address-toggle";
-  function draw(){
-    b.innerHTML="<span>المخاطبة: "+(addressMode==="m"?"أنتَ":"أنتِ")+"</span>";
-    b.setAttribute("aria-label","صيغة المخاطبة الحالية "+(addressMode==="m"?"أنتَ":"أنتِ")+"، اضغطي للتبديل");
-    b.setAttribute("aria-pressed",addressMode==="m"?"true":"false");
-  }
-  b.addEventListener("click",function(){
-    addressMode=addressMode==="m"?"f":"m";
-    try{ localStorage.setItem(ADDR_KEY,addressMode); }catch(e){}
-    draw();
-    if(addressMode==="m") applyAddress(document.body);
-    else restoreAddress();
-  });
-  top.appendChild(b);
-  draw();
   return true;
 }
 
@@ -6613,8 +6569,6 @@ var bootTimer=setInterval(function(){
   var ready=!!document.getElementById("home-panel");
   if(ready){
     ensureFooter();
-    ensureAddressToggle();
-    if(addressMode==="m") applyAddress(document.body);
     if(!started){
       started=true;
       var h=location.hash;
@@ -6632,20 +6586,19 @@ var bootTimer=setInterval(function(){
           if(pending) return;
           pending=setTimeout(function(){
             pending=null;
-            ensureFooter(); ensureAddressToggle();
-            if(addressMode==="m") applyAddress(document.body);
+            ensureFooter();
             syncRoute();
           },250);
         }).observe(document.body,{childList:true,subtree:true});
       }
     }
   }
-  if((ready && document.getElementById("wird-footer") && document.getElementById("wird-address-btn")) || tries>200)
+  if((ready && document.getElementById("wird-footer")) || tries>200)
     clearInterval(bootTimer);
 },100);
 })();
 </script>
-<!--wird-routes-privacy-address-end-->
+<!--wird-routes-end-->
 
 </body>
 

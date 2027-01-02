@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://afra7mr-lang.github.io/Wird/sitemap.xml
